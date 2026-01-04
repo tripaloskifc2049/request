@@ -1,0 +1,81 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Angelina, Let's Go!</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Seus estilos originais -->
+    <link rel="stylesheet" href="assets/css/main_final.css" />
+    <link rel="stylesheet" href="assets/css/font-awesome-animation.min.css" />
+
+    <!-- Estilo do fundo -->
+    <style>
+        #bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: url('assets/css/images/bg_final.gif') no-repeat center center;
+            background-size: cover;
+            animation: slowMove 60s linear infinite;
+        }
+
+        @keyframes slowMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="loading">
+
+    <!-- Música de fundo -->
+    <audio id="bg-music" src="assets/audio/1.mp3" loop></audio>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            document.body.addEventListener("click", function () {
+                document.getElementById("bg-music").play();
+            }, { once: true });
+        });
+    </script>
+
+    <!-- Plano de fundo -->
+    <div id="bg"></div>
+    <div id="overlay"></div>
+
+    <!-- Conteúdo principal -->
+    <div id="wrapper">
+        <div id="main">
+            <header id="header">
+                <h1>Angelina...Сегодня я счастливее благодаря тебе, моя радость. A lua hoje é tão linda quanto seus olhos!</h1>
+                <p>"Bags packed, passports ready – this adventure is going to be unforgettable!"</p>
+                <p>"I'm really glad you said yes. Let’s make the world our playground!"</p>
+            </header>
+            <footer id="footer">
+                <p>From your Brazilian, with lots of love — Felipe 🇧🇷</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Finalização -->
+    <script>
+        window.onload = function () {
+            document.body.className = '';
+        }
+    </script>
+
+</body>
+</html>
